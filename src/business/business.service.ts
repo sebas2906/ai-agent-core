@@ -1,11 +1,26 @@
 import { Injectable } from '@nestjs/common';
 import { CreateBusinessDto } from './dto/create-business.dto';
 import { UpdateBusinessDto } from './dto/update-business.dto';
+import { SoftwareBusinessDbService } from 'src/software-business-db/software-business-db.service';
 
 @Injectable()
 export class BusinessService {
-  create(createBusinessDto: CreateBusinessDto) {
-    return 'This action adds a new business';
+
+  constructor(private businessDB:SoftwareBusinessDbService){}
+
+  async create(createBusinessDto: CreateBusinessDto) {
+    try {
+      await this.businessDB.createBusinessData(createBusinessDto);
+      return {
+        message: 'Business Added correctly',
+        sucess: true
+      }
+    } catch (error) {
+      return {
+        message: error,
+        sucess: false
+      }
+    }
   }
 
   findAll() {

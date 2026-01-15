@@ -1,19 +1,20 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UsePipes, ValidationPipe } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { BusinessService } from './business.service';
 import { CreateBusinessDto } from './dto/create-business.dto';
 import { UpdateBusinessDto } from './dto/update-business.dto';
+import { Recaptcha } from '@nestlab/google-recaptcha';
 
 @Controller('business')
 export class BusinessController {
   constructor(private readonly businessService: BusinessService) {}
 
+  @Recaptcha()
   @Post()
   create(@Body() createBusinessDto: CreateBusinessDto) {
-    console.log(createBusinessDto)
     return this.businessService.create(createBusinessDto);
   }
 
-  @Get()
+ /*  @Get()
   findAll() {
     return this.businessService.findAll();
   }
@@ -31,5 +32,5 @@ export class BusinessController {
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.businessService.remove(+id);
-  }
+  } */
 }

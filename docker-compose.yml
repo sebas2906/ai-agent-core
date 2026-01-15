@@ -1,0 +1,13 @@
+version: '3.9'
+services:
+  api:
+    build: .
+    container_name: agente-core
+    command: npm run start:dev
+    env_file:
+      - .env
+    ports:
+      - "3001:3000"
+    volumes:
+      - .:/usr/src/app
+     # - /usr/src/app/node_modules  # evita sobrescribir node_modules del contenedor
