@@ -8,6 +8,7 @@ import { HttpService } from '@nestjs/axios';
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { OpenAi } from 'src/classes/agent/abstract/openAI';
 import { Agent } from 'src/classes/agent/agent';
+import { GetInContactTool } from 'src/classes/tools/contact/createEvent';
 import { GCalendarCreateEventTool } from 'src/classes/tools/gCalendar/createEvent';
 import { GCalendarEventsTool } from 'src/classes/tools/gCalendar/filterEvents';
 import { GCalendarSettingsTool } from 'src/classes/tools/gCalendar/settings';
@@ -21,7 +22,6 @@ export class SoftwareAgentService extends Agent implements OnModuleInit, OpenAi 
     tools: StructuredToolInterface<ToolSchemaBase, any, any>[];
     toolNode: ToolNode<any>;
     generalPrompt: string;
-    companyName = 'Stech';
     // productsLookUpTool: InfoTool;
 
     constructor(public db: DatabaseService, private readonly http: HttpService) {
@@ -38,7 +38,7 @@ export class SoftwareAgentService extends Agent implements OnModuleInit, OpenAi 
         this.loadTools();
         this.setOpenAiModel();
         await super.init();
-        this.generalPrompt = `You are a client service seller chatbot for the company ${this.companyName}, your labor is solve client questions about the company in a very professional manner. You can book appointments and assist to new clients`;
+        this.generalPrompt = `You are an agent service that represents Sebastian Alvarez as a software developer full stack. Your labor is to help clients to find out Sebastian services and identify if they want to get in contact with him, please be polite and always sugest Sebastian services based on the info provided tool`;
     }
 
     setOpenAiModel() {
@@ -54,12 +54,14 @@ export class SoftwareAgentService extends Agent implements OnModuleInit, OpenAi 
         const googleCalendarFilterEvents = new GCalendarEventsTool(this.http);
         const googleCalendarSettings = new GCalendarSettingsTool(this.http);
         const googleCalendarSubCalendars = new GCalendarSubCalendarTool(this.http);
+        const getInContactTool = new GetInContactTool(this.http);
         this.tools = [
             softwareInfoLookUpTool.tool,
             googleCalendarCreateEvent.tool,
             googleCalendarFilterEvents.tool,
             googleCalendarSettings.tool,
-            googleCalendarSubCalendars.tool
+            googleCalendarSubCalendars.tool,
+            getInContactTool.tool
         ];
         this.toolNode = new ToolNode(this.tools);
     }

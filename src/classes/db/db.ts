@@ -15,7 +15,7 @@ export class DB{
     async init(){
         this.client = new MongoClient(<string>process.env.MONGODB_ATLAS_URI);
         await this.client.connect();
-        await this.client.db("admin").command({ ping: 1 });
+        await this.client.db("software_company_db").command({ ping: 1 });
         console.log('Pinged your deployment. You successfully connected to MongoDB!');
         this.db = this.client.db(process.env.DB_NAME);
         this.businessInfoCollection = this.db.collection(process.env.DB_BUSINESS_COLLECTION!);
@@ -24,7 +24,7 @@ export class DB{
     }
 
     checkPointSaver(){
-        return new MongoDBSaver({client:this.client, dbName:process.env.DATABASE_HOST});
+        return new MongoDBSaver({client:this.client, dbName:process.env.DB_NAME});
     }
 
 }

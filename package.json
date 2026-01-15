@@ -20,6 +20,8 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
+    "@emailjs/browser": "^4.4.1",
+    "@emailjs/nodejs": "^5.0.2",
     "@langchain/langgraph": "^0.4.9",
     "@langchain/langgraph-checkpoint-mongodb": "^0.1.1",
     "@langchain/mongodb": "^0.1.0",
@@ -34,6 +36,7 @@
     "axios": "^1.13.2",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.2",
+    "emailjs": "^5.0.0",
     "langchain": "^0.3.34",
     "mongodb": "^6.20.0",
     "reflect-metadata": "^0.2.2",
